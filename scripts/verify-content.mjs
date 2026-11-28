@@ -1,5 +1,6 @@
 // Source-level content checks. Runs in CI and, as a `verify:*` script, in Halley's pre-publish
 // checks, so both gates enforce the same rules.
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -30,8 +31,19 @@ function walk(dir) {
 }
 walk('src');
 
+// 3. The local reference backup must never be committed
+try {
+  const tracked = execFileSync('git', ['ls-files', '--', 'thecrossing-website-original'], {
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'ignore'],
+  });
+  if (tracked.trim()) errors.push('thecrossing-website-original must not be committed to git');
+} catch {
+  // not a git checkout (or git unavailable): nothing can be tracked from here
+}
+
 if (errors.length > 0) {
   for (const e of errors) console.error(e);
   process.exit(1);
 }
-console.log('All sermon assets and subpath link checks passed!');
+console.log('All sermon asset, subpath link and tracked-file checks passed!');

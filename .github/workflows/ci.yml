@@ -30,12 +30,5 @@ jobs:
       - name: Verify SEO, sitemap & structured data
         run: npm run verify:seo
 
-      - name: Verify sermon cover images & subpath link hygiene
+      - name: Verify sermon cover images, subpath link hygiene & untracked reference backup
         run: npm run verify:content
-
-      - name: Ensure reference backup is not tracked
-        run: |
-          if git ls-files --error-unmatch thecrossing-website-original >/dev/null 2>&1; then
-            echo "ERROR: thecrossing-website-original must not be committed to git"
-            exit 1
-          fi

@@ -85,7 +85,7 @@ Avoid generic AI-template styling (`Inter` everywhere, indigo/purple gradients, 
 - `src/content/sermons/*.json` — 57 sermon series (2006–2026), one JSON file per series.
 - `src/components/` — Reusable `.astro` UI components (`Header`, `Footer`, `PageHeader`, `YouTubeEmbed`, `EmbedFrame`, `SeriesCard`, `SearchModal`).
 - `src/pages/` — File-based routes matching the site's URLs 1:1.
-- `scripts/verify-content.mjs` — Source-level checks (`npm run verify:content`): sermon `coverImage` files exist and no hardcoded root-relative links in `.astro` files. Runs in CI and in Halley's pre-publish checks; any check that must gate a Halley publish has to be a `verify:*` npm script, since Halley can merge without waiting for PR CI.
+- `scripts/verify-content.mjs` — Source-level checks (`npm run verify:content`): sermon `coverImage` files exist, no hardcoded root-relative links in `.astro` files, and `thecrossing-website-original` is untracked. Runs in CI and in Halley's pre-publish checks; any check that must gate a Halley publish has to be a `verify:*` npm script: Halley only skips the PR CI wait while every `ci.yml` step is setup, `check`, `build` or a `verify:*` script, so do not add inline `run:` logic to `ci.yml`.
 - `scripts/verify-seo.mjs` — Zero-dependency SEO, sitemap, canonical, Open Graph, `<h1>`, and JSON-LD regression check against `dist/`.
 - `.github/workflows/ci.yml` — PR CI checks (`astro check`, `astro build`, `verify:seo`, sermon `coverImage` file existence, no hardcoded root-relative links, `thecrossing-website-original` untracked).
 - `.github/workflows/deploy.yml` — Single-job cached GitHub Pages deploy on `main` (`npm ci`, `npm run build`, `npm run verify:seo`, upload & deploy).
