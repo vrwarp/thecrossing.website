@@ -7,117 +7,19 @@ import { url } from '../../lib/url';
 
 const calendarEmbed =
   'https://calendar.google.com/calendar/embed?color=%234986e7&color=%237bd148&color=%239fe1e7&color=%23b99aff&color=%23cabdbf&color=%23cca6ac&color=%23fbe983&deb=-&embed_style=WyJhdDplbWI6c3QiLCIjZTBlMGUwIiwiI2VkZWRlZCIsIiM0MTg0ZjMiLCJyb2JvdG8iLCIjNjM2MzYzIiw1MDAsIiNmZmYiXQo&eopt=0&mode=agenda&showCalendars=1&showPrint=0&showTabs=0&showTitle=0&showTz=0&src=79bpk9dptkcanc5mgqo1peirik@group.calendar.google.com&src=growthgroupscore@gmail.com&src=kacp3oilnt7pcnn9bchegc7jvo@group.calendar.google.com&src=kbotfggkikjs94n0snnfmc1blk@group.calendar.google.com&src=m6sf13an5t6t81nacfuno3b23k@group.calendar.google.com&src=r8disfa4um1mkg959bqsr3e0qg@group.calendar.google.com&src=ukbuk9rds072469p64srcmie68@group.calendar.google.com&ctz=America/Los_Angeles';
-
-const announcements = [
-  {
-    title: 'Membership Class (11/22)',
-    date: 'Sunday, Nov 22 • 11:15 AM',
-    desc: 'For those learning to follow Jesus, apply for church membership, or be baptized on Thanksgiving Sunday (11/29), this 3-week class concludes with P. Josh, 11:15 AM this Sunday in Room 201.',
-    actionLabel: 'Email Church Office',
-    actionHref: 'mailto:church.office@cfcchayward.org?subject=Membership%20Class',
-  },
-  {
-    title: 'Thanksgiving Celebration Dinner and Fellowship (11/21)',
-    date: 'Saturday, Nov 21 • 5:00 PM',
-    desc: 'Join us Saturday for a 5 PM potluck dinner, followed by programs 6:30–8 PM for children, youth, and The Crossing. Sign up online to bring a dish, or donate $5. Volunteers welcome to help set up chairs and tables at 4:15 PM (contact Bonnie, General Affairs Deacon).',
-    actionLabel: 'Potluck Sign-Up Link',
-    actionHref: 'https://docs.google.com/forms/d/e/1FAIpQLSdhDQL0k-qcjfJB8wVcy-IebLlu4vrdaYuOytE8OhfsWxpfvQ/viewform?usp=preview',
-  },
-  {
-    title: 'BG Thanksgiving Delivery (11/22)',
-    date: 'Sunday, Nov 22 • 11:15 AM',
-    desc: 'During this season of Thanksgiving and with some food programs facing uncertainty, Bridging Grace invites you to share Jesus’ love through extra support for our neighbors in need. Pray, donate, or serve at our Annual Thanksgiving Delivery Day at 11:15 AM in the Youth Center. Sign up to volunteer with Lori de St. Aubin, or if you know someone in need contact Mindy at bridginggrace@gmail.com.',
-    actionLabel: 'Email Bridging Grace',
-    actionHref: 'mailto:bridginggrace@gmail.com?subject=Bridging%20Grace%20Delivery',
-  },
-  {
-    title: 'Quarterly Break (11/25–28)',
-    date: 'Nov 25 – Nov 28',
-    desc: 'There are no official fellowship or Growth Group gatherings next week due to the holiday break. Join us for Thanksgiving worship & baptisms at 9:30 AM next Sunday, 11/29.',
-  },
-  {
-    title: 'Alameda Food Bank (11/29 – 1/3)',
-    date: 'Nov 29 – Jan 3',
-    desc: 'Donate canned or dried pantry goods to bless families in need this holiday season. Red collection barrels will be located in the Lobby and Fellowship Hall.',
-    actionLabel: 'See Serving Teams',
-    actionHref: url('/get-connected/serve'),
-  },
-  {
-    title: 'Hospitality Meeting (12/6)',
-    date: 'Sunday, Dec 6 • 11:15 AM – 12:15 PM',
-    desc: 'All team members, please attend this training and appreciation in Room 107, 11:15 AM – 12:15 PM that Sunday.',
-    actionLabel: 'Join Hospitality Team',
-    actionHref: url('/get-connected/serve'),
-  },
-];
 ---
 
 <BaseLayout title="Events" description="Upcoming events, Sunday worship, Christian Education, and church announcements at The Crossing.">
   <PageHeader
-    title="Upcoming Events"
-    eyebrow="Calendar & News"
-    subtitle="Stay connected with what's happening across The Crossing — Sunday gatherings, classes, retreats, and community outreach."
     backgroundImage="/images/community/church-family-picnic.webp"
     breadcrumbs={[{ label: 'Events' }]}
-  />
+  >
+    Upcoming Events
+    <Fragment slot="eyebrow">Calendar & News</Fragment>
+    <Fragment slot="subtitle">Stay connected with what's happening across The Crossing — Sunday gatherings, classes, retreats, and community outreach.</Fragment>
+  </PageHeader>
 
   <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 space-y-14">
-    <!-- Featured Retreats -->
-    <div class="space-y-6">
-      <div class="rounded-xl border border-stone-800 bg-obsidian overflow-clip text-white lg:grid lg:grid-cols-12 lg:items-center">
-        <div class="p-8 sm:p-10 lg:col-span-8 space-y-3">
-          <span class="font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent">
-            Youth Winter Camp &bull; Feb 12–15, 2027
-          </span>
-          <h2 class="font-display text-2xl font-extrabold sm:text-3xl">
-            Bigfoot 2027: <span class="font-serif italic font-normal text-amber-300">Youth Retreat at Redwood Glen</span>
-          </h2>
-          <p class="text-sm text-stone-300 sm:text-base">
-            4 days &amp; 3 nights over President's Day Weekend for Grades 6–12. Early Bird ($125) ends Dec 14.
-          </p>
-          <div class="pt-2">
-            <a
-              href={url('/events/bigfoot')}
-              class="inline-flex items-center rounded-xl bg-accent px-6 py-3 text-sm font-bold text-obsidian hover:bg-accent-hover transition-colors"
-            >
-              View Bigfoot Details &amp; Register &rarr;
-            </a>
-          </div>
-        </div>
-        <div class="h-48 lg:h-full lg:col-span-4">
-          <img
-            src={url('/images/events/bigfoot-camp.webp')}
-            alt="Redwood Glen cabin surrounded by redwood trees"
-            loading="eager"
-            decoding="sync"
-            class="h-full w-full object-cover object-[20%_55%]"
-          />
-        </div>
-      </div>
-
-      <div class="rounded-xl border border-stone-800 bg-obsidian p-8 text-white sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-8">
-        <div class="max-w-2xl">
-          <span class="font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent">
-            Featured Retreat &bull; Nov 6–8, 2026
-          </span>
-          <h2 class="mt-3 font-display text-2xl font-extrabold sm:text-3xl">
-            Men's Retreat: <span class="font-serif italic font-normal text-amber-300">On Point — Kingdom Manhood</span>
-          </h2>
-          <p class="mt-2 text-sm text-stone-300 sm:text-base">
-            Redwood Glen Conference Center, Loma Mar CA &bull; Guest Speaker: Pastor Matthew "Matty" Blevins.
-          </p>
-        </div>
-        <div class="mt-6 lg:mt-0 shrink-0">
-          <a
-            href={url('/events/mens-retreat')}
-            class="inline-flex items-center rounded-xl border border-white/25 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
-          >
-            View Retreat Details &rarr;
-          </a>
-        </div>
-      </div>
-    </div>
-
     <!-- Weekly Schedule -->
     <div class="grid divide-y divide-stone-300 border-y border-stone-300 md:grid-cols-2 md:divide-x md:divide-y-0">
       <div class="py-8 md:pr-8 space-y-3">
@@ -153,23 +55,112 @@ const announcements = [
           Questions or RSVP? Contact us &rarr;
         </a>
       </div>
-      <div class="mt-6 divide-y divide-stone-300 border-y border-stone-300">
-        {announcements.map((item) => (
-          <article class="grid gap-3 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6">
-            <p class="font-mono text-xs font-medium uppercase tracking-wider text-accent-hover sm:col-span-3">{item.date}</p>
-            <div class="sm:col-span-6">
-              <h3 class="font-display text-lg font-bold text-stone-900">{item.title}</h3>
-              <p class="mt-1.5 text-sm leading-relaxed text-stone-600">{item.desc}</p>
-            </div>
-            <div class="sm:col-span-3 sm:text-right">
-              {item.actionHref && item.actionLabel && (
-                <a href={item.actionHref} class="inline-block font-mono text-xs font-medium uppercase tracking-wider text-stone-900 hover:text-accent-hover">
-                  {item.actionLabel} &rarr;
-                </a>
-              )}
-            </div>
-          </article>
-        ))}
+      <div class="mt-6 divide-y divide-stone-300 border-t border-stone-300">
+        <article class="grid gap-3 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6">
+          <p class="font-mono text-xs font-medium uppercase tracking-wider text-accent-hover sm:col-span-3">Feb 12 – 15, 2027 • Youth Camp</p>
+          <div class="sm:col-span-6">
+            <h3 class="font-display text-lg font-bold text-stone-900">BIGFOOT 2027 Winter Youth Camp</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-stone-600">Four days and three nights for students at Redwood Glen campsite, with games, hiking, talks, and campfire. Departs Fri, Feb 12 at 4:30 PM and returns Mon, Feb 15 at 2:00 PM. Early pricing ends Dec 14.</p>
+          </div>
+          <div class="sm:col-span-3 sm:text-right">
+            <a href={url('/events/bigfoot')} class="inline-block font-mono text-xs font-medium uppercase tracking-wider text-stone-900 hover:text-accent-hover">
+              See details &amp; register &rarr;
+            </a>
+          </div>
+        </article>
+        <article class="grid gap-3 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6">
+          <p class="font-mono text-xs font-medium uppercase tracking-wider text-accent-hover sm:col-span-3">Nov 25 – Nov 28</p>
+          <div class="sm:col-span-6">
+            <h3 class="font-display text-lg font-bold text-stone-900">Quarterly Break (11/25–28)</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-stone-600">There are no official fellowship or Growth Group gatherings next week due to the holiday break. Join us for Thanksgiving worship &amp; baptisms at 9:30 AM next Sunday, 11/29.</p>
+          </div>
+          <div class="sm:col-span-3 sm:text-right">
+          </div>
+        </article>
+        <article class="grid gap-3 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6">
+          <p class="font-mono text-xs font-medium uppercase tracking-wider text-accent-hover sm:col-span-3">Nov 29 – Jan 3</p>
+          <div class="sm:col-span-6">
+            <h3 class="font-display text-lg font-bold text-stone-900">Alameda Food Bank (11/29 – 1/3)</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-stone-600">Donate canned or dried pantry goods to bless families in need this holiday season. Red collection barrels will be located in the Lobby and Fellowship Hall.</p>
+          </div>
+          <div class="sm:col-span-3 sm:text-right">
+            <a href={url('/get-connected/serve')} class="inline-block font-mono text-xs font-medium uppercase tracking-wider text-stone-900 hover:text-accent-hover">
+              See Serving Teams &rarr;
+            </a>
+          </div>
+        </article>
+        <article class="grid gap-3 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6">
+          <p class="font-mono text-xs font-medium uppercase tracking-wider text-accent-hover sm:col-span-3">Sunday, Dec 6 • 11:15 AM – 12:15 PM</p>
+          <div class="sm:col-span-6">
+            <h3 class="font-display text-lg font-bold text-stone-900">Hospitality Meeting (12/6)</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-stone-600">All team members, please attend this training and appreciation in Room 107, 11:15 AM – 12:15 PM that Sunday.</p>
+          </div>
+          <div class="sm:col-span-3 sm:text-right">
+            <a href={url('/get-connected/serve')} class="inline-block font-mono text-xs font-medium uppercase tracking-wider text-stone-900 hover:text-accent-hover">
+              Join Hospitality Team &rarr;
+            </a>
+          </div>
+        </article>
+        <article class="grid gap-3 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6">
+          <p class="font-mono text-xs font-medium uppercase tracking-wider text-accent-hover sm:col-span-3">Fri, Dec 18 – Sat, Dec 26 • Outreach</p>
+          <div class="sm:col-span-6">
+            <h3 class="font-display text-lg font-bold text-stone-900">Afghan-American Church Christmas Outreach</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-stone-600">We are supporting outreach to the Afghan community in Fremont. Prep is on Fri 12/18, a Christmas dinner party is on Sat 12/19, and door-to-door outreach is on Sat 12/26. Location: Centerville Presbyterian Church in Fremont. Questions? Contact our Missions Deacon, Kimberly Chang.</p>
+          </div>
+          <div class="sm:col-span-3 sm:text-right">
+            <a href={url('/get-connected/serve')} class="inline-block font-mono text-xs font-medium uppercase tracking-wider text-stone-900 hover:text-accent-hover">
+              Sign up to serve &rarr;
+            </a>
+          </div>
+        </article>
+        <article class="grid gap-3 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6">
+          <p class="font-mono text-xs font-medium uppercase tracking-wider text-accent-hover sm:col-span-3">Apr 19 – 25, 2027 • Mission Trip</p>
+          <div class="sm:col-span-6">
+            <h3 class="font-display text-lg font-bold text-stone-900">2027 East Malaysia Service Team</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-stone-600">A short-term mission opportunity for church members who are genuinely interested in cross-cultural or children's ministry and willing to follow our church's mission requirements and guidelines. If you're interested, please contact our Missions Deacon, Kimberly Chang, or Pastor Josh by Jan 15.</p>
+          </div>
+          <div class="sm:col-span-3 sm:text-right">
+            <a href={url('/contact-us')} class="inline-block font-mono text-xs font-medium uppercase tracking-wider text-stone-900 hover:text-accent-hover">
+              Contact us by Jan 15 &rarr;
+            </a>
+          </div>
+        </article>
+        <article class="grid gap-3 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6">
+          <p class="font-mono text-xs font-medium uppercase tracking-wider text-accent-hover sm:col-span-3">Ongoing • Outreach</p>
+          <div class="sm:col-span-6">
+            <h3 class="font-display text-lg font-bold text-stone-900">Bridging Grace</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-stone-600">Be missional to bless neighbors in our community with Jesus' love and home essentials by supporting Bridging Grace. We're especially looking for regular donors and volunteers to financially, prayerfully, and tangibly help local families in need.</p>
+          </div>
+          <div class="sm:col-span-3 sm:text-right">
+            <a href={url('/contact-us')} class="inline-block font-mono text-xs font-medium uppercase tracking-wider text-stone-900 hover:text-accent-hover">
+              Contact Mindy &rarr;
+            </a>
+          </div>
+        </article>
+        <article class="grid gap-3 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6">
+          <p class="font-mono text-xs font-medium uppercase tracking-wider text-accent-hover sm:col-span-3">Ongoing • Growth</p>
+          <div class="sm:col-span-6">
+            <h3 class="font-display text-lg font-bold text-stone-900">Get Connected</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-stone-600">Join a weekly group for kids, teens, young adults, mature adults, or a cross-generational adult growth group. Check the Get Connected section of our website for days and times.</p>
+          </div>
+          <div class="sm:col-span-3 sm:text-right">
+            <a href={url('/get-connected')} class="inline-block font-mono text-xs font-medium uppercase tracking-wider text-stone-900 hover:text-accent-hover">
+              See Get Connected &rarr;
+            </a>
+          </div>
+        </article>
+        <article class="grid gap-3 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6">
+          <p class="font-mono text-xs font-medium uppercase tracking-wider text-accent-hover sm:col-span-3">Ongoing • Discipleship</p>
+          <div class="sm:col-span-6">
+            <h3 class="font-display text-lg font-bold text-stone-900">Grow at Home</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-stone-600">Sign up to access our church's online subscription for RightNow Media. Most videos for our Bible studies and CE courses are available there, as well as content for kids, families, and personal growth in Christ.</p>
+          </div>
+          <div class="sm:col-span-3 sm:text-right">
+            <a href={url('/resources/rightnow-media')} class="inline-block font-mono text-xs font-medium uppercase tracking-wider text-stone-900 hover:text-accent-hover">
+              Sign up for RightNow Media &rarr;
+            </a>
+          </div>
+        </article>
       </div>
     </div>
     <!-- Family Care, Prayer & Lobby Resources -->
@@ -205,10 +196,11 @@ const announcements = [
       <h2 class="mb-4 font-display text-2xl font-extrabold text-stone-900">Church Calendar</h2>
       <EmbedFrame
         src={calendarEmbed}
-        title="The Crossing Church Calendar"
         heightClass="h-[580px]"
         openLabel="Open Calendar"
-      />
+      >
+        The Crossing Church Calendar
+      </EmbedFrame>
     </div>
   </section>
 </BaseLayout>

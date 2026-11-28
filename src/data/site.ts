@@ -60,8 +60,6 @@ export const NAV_ITEMS: NavItem[] = [
     href: '/events',
     children: [
       { label: 'Upcoming Events', href: '/events', description: 'Weekly gatherings, classes, and announcements' },
-      { label: 'Bigfoot Youth Retreat', href: '/events/bigfoot', description: '2027 Winter Youth Camp at Redwood Glen' },
-      { label: "Men's Retreat", href: '/events/mens-retreat', description: 'Annual retreat at Redwood Glen' },
     ],
   },
   {
@@ -89,6 +87,7 @@ export const NAV_ITEMS: NavItem[] = [
       { label: 'RightNow Media', href: '/resources/rightnow-media', description: 'Free video Bible study library' },
       { label: 'Audiobooks on Hoopla', href: '/resources/audiobooks-on-hoopla', description: 'Free Christian audiobooks' },
       { label: 'How to Practice Lent', href: '/resources/how-to-practice-lent', description: 'Seasonal devotional guide' },
+      { label: 'Poetry', href: '/resources/poetry', description: 'Poems for reflection and worship' },
     ],
   },
   {

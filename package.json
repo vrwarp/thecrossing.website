@@ -8,6 +8,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "verify:seo": "node scripts/verify-seo.mjs",
+    "verify:sermon-cover-images-subpath-link-hygiene": "node scripts/verify-sermon-cover-images-subpath-link-hygiene.mjs",
+    "verify:ensure-reference-backup-is-not-tracked": "node scripts/verify-ensure-reference-backup-is-not-tracked.mjs",
     "astro": "astro"
   },
   "dependencies": {
