@@ -1,4 +1,5 @@
 ---
+// halley:visibility unlisted
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import { url } from '../../lib/url';
@@ -120,9 +121,9 @@ const activities = [
       <h2 class="font-display text-xl font-bold text-stone-900">Find out more and sign up</h2>
       <p class="text-sm leading-relaxed text-stone-600">
         Register online at{' '}
-        <a href={registerUrl} target="_blank" rel="noopener noreferrer" class="font-semibold text-accent-hover underline">goto.thecrossing.website/bigfoot</a>,
+        <a href={registerUrl} target="_blank" rel="noopener noreferrer" class="font-semibold text-accent-hover">goto.thecrossing.website/bigfoot</a>,
         or contact <strong>Benson</strong> at{' '}
-        <a href="mailto:btsai@vrwarp.com" class="font-semibold text-accent-hover underline">btsai@vrwarp.com</a>.
+        <a href="mailto:btsai@vrwarp.com" class="font-semibold text-accent-hover">btsai@vrwarp.com</a>.
       </p>
     </div>
   </section>

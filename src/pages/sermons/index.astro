@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import SeriesCard from '../../components/SeriesCard.astro';
+import EmbedFrame from '../../components/EmbedFrame.astro';
 import { SITE } from '../../data/site';
 import { url } from '../../lib/url';
 
@@ -10,6 +11,10 @@ const allSeries = (await getCollection('sermons')).sort((a, b) => a.data.order -
 const currentSeries = allSeries.find((s) => s.data.featured) ?? allSeries[0];
 const pastSeries = allSeries.filter((s) => s.id !== currentSeries?.id && s.data.order <= 28);
 const archiveSeries = allSeries.filter((s) => s.data.order > 28);
+
+const worshipPlaylistId = '105oCMAQqcvqz5TLaKU69A';
+const worshipPlaylistOpen = `https://open.spotify.com/playlist/${worshipPlaylistId}`;
+const worshipPlaylistEmbed = `https://open.spotify.com/embed/playlist/${worshipPlaylistId}?utm_source=generator&theme=0`;
 ---
 
 <BaseLayout title="Sermons" description="Watch current and past sermon series from The Crossing at CFCC Hayward.">
@@ -26,6 +31,7 @@ const archiveSeries = allSeries.filter((s) => s.data.order > 28);
     <nav aria-label="Sermon sections" class="flex flex-wrap items-center gap-3 border-b border-stone-300 pb-5 font-mono text-xs uppercase tracking-wider">
       <span class="text-stone-500">Jump to:</span>
       <a href="#current-series" class="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-stone-800 hover:border-stone-900">Current Series</a>
+      <a href="#sunday-songs" class="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-stone-800 hover:border-stone-900">Sunday Songs</a>
       <a href="#past-series" class="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-stone-800 hover:border-stone-900">Past Series ({pastSeries.length})</a>
       <a href="#archive-series" class="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-stone-800 hover:border-stone-900">2006–2018 Archive ({archiveSeries.length})</a>
     </nav>
@@ -39,7 +45,7 @@ const archiveSeries = allSeries.filter((s) => s.data.order > 28);
             href={SITE.social.youtubeStreams}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-xl bg-obsidian px-4 py-2 font-mono text-xs font-medium uppercase tracking-wider text-accent hover:bg-slate-dark transition-colors"
+            class="inline-flex items-center gap-2 rounded-xl bg-obsidian px-4 py-2 font-mono text-xs font-medium uppercase tracking-wider text-accent hover:bg-slate-dark transition-colors no-underline"
           >
             <span>Livestream on YouTube</span>
             <span aria-hidden="true">&rarr;</span>
@@ -72,6 +78,26 @@ const archiveSeries = allSeries.filter((s) => s.data.order > 28);
         </div>
       </div>
     )}
+
+    <!-- This Sunday's Songs -->
+    <div id="sunday-songs" class="grid gap-10 border-y border-stone-300 py-12 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-4 lg:flex lg:flex-col lg:justify-center">
+        <p class="font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent-hover">Sunday, Dec 6 &bull; Worship</p>
+        <h2 class="mt-1 font-display text-2xl font-extrabold text-stone-900 sm:text-3xl">Our Song Set This Sunday</h2>
+        <p class="mt-4 text-sm leading-relaxed text-stone-600">
+          Listen ahead of time, or play it again during the week. Join us Sundays at 9:30 AM at 157 Smalley Ave, Hayward.
+        </p>
+      </div>
+      <div class="lg:col-span-8">
+        <EmbedFrame
+          src={worshipPlaylistEmbed}
+          title="This Sunday's Playlist on Spotify"
+          heightClass="h-[480px]"
+          openLabel="Open on Spotify"
+          openHref={worshipPlaylistOpen}
+        />
+      </div>
+    </div>
 
     <!-- Podcast Links -->
     <div class="rounded-xl border border-stone-800 bg-obsidian p-8 text-white">
