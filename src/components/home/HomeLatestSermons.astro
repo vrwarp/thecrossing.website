@@ -19,7 +19,7 @@ const recentSeries = allSeries.filter((s) => s.id !== currentSeries?.id).slice(0
     </div>
     <a
       href={url('/sermons')}
-      class="inline-flex items-center gap-1.5 text-sm font-bold text-stone-900 hover:text-accent-hover transition-colors"
+      class="inline-flex items-center gap-1.5 text-sm font-bold text-stone-900 hover:text-accent-hover transition-colors no-underline"
     >
       <span>Browse all {allSeries.length} series</span>
       <span aria-hidden="true">&rarr;</span>

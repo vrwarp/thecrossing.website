@@ -3,6 +3,7 @@ import { NAV_ITEMS, SITE } from '../data/site';
 import { url } from '../lib/url';
 
 const currentPath = Astro.url.pathname;
+const isHomePage = (currentPath.endsWith('/') ? currentPath : `${currentPath}/`) === url('/');
 const isActive = (href: string) => {
   const target = url(href);
   return currentPath === target || (href !== '/' && currentPath.startsWith(target + '/'));
@@ -22,7 +23,7 @@ const isActive = (href: string) => {
     </a>
 
     <!-- Desktop Navigation -->
-    <nav class="hidden lg:flex items-center gap-1" aria-label="Primary">
+    <nav class="hidden xl:flex items-center gap-1 whitespace-nowrap" aria-label="Primary">
       {NAV_ITEMS.map((item) => (
         item.children ? (
           <div class="relative group">
@@ -41,7 +42,7 @@ const isActive = (href: string) => {
                 <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
               </svg>
             </a>
-            <div class="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150 absolute left-0 top-full pt-2 w-72 z-50">
+            <div class="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150 absolute left-0 top-full pt-2 w-72 z-50 whitespace-normal">
               <ul class="rounded-xl border border-white/10 bg-charcoal p-2 shadow-2xl">
                 {item.children.map((child) => (
                   <li>
@@ -96,18 +97,27 @@ const isActive = (href: string) => {
         Give
       </a>
 
-      <a
-        href={url('/im-new')}
-        class="hidden sm:inline-flex items-center rounded-lg bg-accent px-4 py-2 text-sm font-bold text-obsidian hover:bg-accent-hover transition-colors"
-      >
-        Plan Your Visit
-      </a>
+      {isHomePage ? (
+        <a
+          href={url('/events')}
+          class="hidden sm:inline-flex items-center whitespace-nowrap rounded-lg border border-accent px-4 py-2 text-sm font-bold text-accent hover:bg-accent/10 transition-colors"
+        >
+          Events
+        </a>
+      ) : (
+        <a
+          href={url('/im-new')}
+          class="hidden sm:inline-flex items-center whitespace-nowrap rounded-lg bg-accent px-4 py-2 text-sm font-bold text-obsidian hover:bg-accent-hover transition-colors"
+        >
+          Plan Your Visit
+        </a>
+      )}
 
       <!-- Mobile Menu Toggle -->
       <button
         type="button"
         id="mobile-menu-open"
-        class="lg:hidden inline-flex items-center justify-center rounded-lg p-2 text-stone-200 hover:bg-white/10 hover:text-white"
+        class="xl:hidden inline-flex items-center justify-center rounded-lg p-2 text-stone-200 hover:bg-white/10 hover:text-white"
         aria-label="Open navigation menu"
         aria-controls="mobile-nav-dialog"
       >

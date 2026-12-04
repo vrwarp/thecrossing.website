@@ -1,0 +1,49 @@
+{
+  "editor": {
+    "fonts": [
+      {
+        "id": "sans",
+        "label": "Plus Jakarta Sans (Body & Headings)",
+        "className": "font-sans",
+        "cssFamily": "\"Plus Jakarta Sans\", ui-sans-serif, system-ui, -apple-system, sans-serif"
+      },
+      {
+        "id": "serif",
+        "label": "Instrument Serif (Editorial Accent)",
+        "className": "font-serif",
+        "cssFamily": "\"Instrument Serif\", Georgia, serif"
+      },
+      {
+        "id": "mono",
+        "label": "JetBrains Mono (Labels & Dates)",
+        "className": "font-mono",
+        "cssFamily": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, monospace"
+      }
+    ],
+    "textSizes": [
+      { "id": "xs", "label": "Extra Small", "className": "text-xs" },
+      { "id": "sm", "label": "Small", "className": "text-sm" },
+      { "id": "base", "label": "Body", "className": "text-base" },
+      { "id": "lg", "label": "Large", "className": "text-lg" },
+      { "id": "xl", "label": "Extra Large", "className": "text-xl" },
+      { "id": "subheading", "label": "Subheading", "className": "text-xl sm:text-2xl" },
+      { "id": "section-title", "label": "Section Title", "className": "text-2xl sm:text-3xl" },
+      { "id": "heading", "label": "Large Heading", "className": "text-3xl sm:text-4xl" },
+      { "id": "page-title", "label": "Page Title", "className": "text-3xl sm:text-5xl" },
+      { "id": "hero", "label": "Hero Headline", "className": "text-4xl sm:text-6xl" },
+      { "id": "display", "label": "Display (Giant Headline)", "className": "text-[5rem] leading-[0.9] sm:text-[7rem]" },
+      { "id": "full-width", "label": "Full Width Headline (fits phone)", "className": "text-[20vw] leading-[0.9] sm:text-[7rem]" }
+    ],
+    "textColors": [
+      { "id": "ink", "label": "Ink (Default Text)", "className": "text-stone-900", "swatch": "#1C1917" },
+      { "id": "charcoal", "label": "Charcoal", "className": "text-stone-700", "swatch": "#44403C" },
+      { "id": "muted", "label": "Muted Gray", "className": "text-stone-600", "swatch": "#57534E" },
+      { "id": "obsidian", "label": "Obsidian", "className": "text-obsidian", "swatch": "#0B0D10" },
+      { "id": "white", "label": "White (on dark)", "className": "text-white", "swatch": "#FFFFFF" },
+      { "id": "light-gray", "label": "Light Gray (on dark)", "className": "text-stone-300", "swatch": "#D6D3D1" },
+      { "id": "amber", "label": "Amber Accent", "className": "text-accent", "swatch": "#F59E0B" },
+      { "id": "deep-amber", "label": "Deep Amber", "className": "text-accent-hover", "swatch": "#D97706" },
+      { "id": "cross-red", "label": "Cross Red", "className": "text-brand-cross", "swatch": "#C94A29" }
+    ]
+  }
+}

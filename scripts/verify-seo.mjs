@@ -12,9 +12,8 @@ const NON_INDEXABLE_ROUTES = new Set([
   '/sermons/kingdom-come-matthew-page-3/',
   '/404.html',
   '/404/',
-  '/spring-retreat/',
   '/events/bigfoot/',
-  '/womens-gathering/',
+  '/resources/how-to-practice-lent/',
 ]);
 
 const errors = [];
